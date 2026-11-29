@@ -3,16 +3,362 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blank Canvas</title>
-    <meta name="description" content="A minimal blank white canvas built with HTML, CSS, and JavaScript." />
-    <meta property="og:title" content="Blank Canvas" />
-    <meta property="og:description" content="A minimal blank white canvas built with HTML, CSS, and JavaScript." />
+    <title>SkillSkool — Practical Courses for Modern Skills</title>
+    <meta name="description" content="Learn practical software, design, video, data, and business skills on SkillSkool with free foundational courses and paid mastery tracks." />
+    <meta property="og:title" content="SkillSkool — Practical Courses for Modern Skills" />
+    <meta property="og:description" content="Learn practical software, design, video, data, and business skills on SkillSkool with free foundational courses and paid mastery tracks." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="/assets/aistudio/S__1__6c6e8384.png" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark" aria-label="SkillSkool home">
+          <span class="brand-logo-frame">
+            <img
+              src="/assets/aistudio/S__1__6c6e8384.png"
+              alt="SkillSkool"
+              class="brand-logo-img"
+            />
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#catalog" class="nav-link" data-nav-filter="all">Courses</a>
+          <a href="#catalog" class="nav-link" data-nav-filter="free">Free Courses</a>
+          <a href="#catalog" class="nav-link" data-nav-filter="paid">Paid Tracks</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" id="header-auth-btn">
+            Sign In
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-title-block">
+            <h1 class="massive-title">SkillSkool</h1>
+            <a href="#overview" class="title-scroll-cue">Explore courses &darr;</a>
+          </div>
+
+          <div class="hero-split" id="overview">
+            <div class="hero-copy">
+              <p class="hero-lead">
+                Learn real-world skills in software engineering, product design, video production, data analysis, and independent business. Start immediately with free foundational courses or go deeper in structured paid tracks.
+              </p>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary btn-lg" id="hero-free-btn">
+                  Start Free Courses
+                </button>
+                <a href="#catalog" class="link-editorial" id="hero-paid-link">
+                  Compare Paid Tracks &rarr;
+                </a>
+              </div>
+
+              <dl class="hero-metrics" aria-label="Platform overview">
+                <div class="metric-item">
+                  <dt class="metric-label">Total Courses</dt>
+                  <dd class="metric-value">120+</dd>
+                </div>
+                <div class="metric-item">
+                  <dt class="metric-label">Free Courses</dt>
+                  <dd class="metric-value">45 Open</dd>
+                </div>
+                <div class="metric-item">
+                  <dt class="metric-label">Paid Tracks</dt>
+                  <dd class="metric-value">From $39</dd>
+                </div>
+                <div class="metric-item">
+                  <dt class="metric-label">Completion Rate</dt>
+                  <dd class="metric-value">84%</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="hero-media">
+              <div class="media-frame media-frame-hero">
+                <img
+                  src="/src/assets/images/hero_skillskool_studio_1795932297111.jpg"
+                  alt="Learners working on laptops and sketchbooks inside a sunlit SkillSkool studio"
+                  referrerpolicy="no-referrer"
+                  class="hero-img"
+                />
+                <div class="media-fallback" aria-hidden="true">
+                  <span class="fallback-label">SkillSkool Studio</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-heading">
+        <div class="container">
+          <div class="catalog-header">
+            <div>
+              <h2 class="section-heading" id="catalog-heading">Course Catalog</h2>
+              <p class="section-subcopy">
+                Filter by pricing tier, discipline, or skill keyword. Every free course opens instantly; paid tracks include full project reviews.
+              </p>
+            </div>
+            <p class="catalog-count" id="catalog-count" aria-live="polite">Showing 12 courses</p>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter by price">
+              <button type="button" class="filter-btn is-active" data-price-filter="all">
+                All Courses
+              </button>
+              <button type="button" class="filter-btn" data-price-filter="free">
+                Free
+              </button>
+              <button type="button" class="filter-btn" data-price-filter="paid">
+                Paid
+              </button>
+            </div>
+
+            <div class="category-scroll" role="group" aria-label="Filter by category">
+              <button type="button" class="cat-btn is-active" data-cat-filter="all">All Topics</button>
+              <button type="button" class="cat-btn" data-cat-filter="Engineering">Engineering</button>
+              <button type="button" class="cat-btn" data-cat-filter="Design">Design</button>
+              <button type="button" class="cat-btn" data-cat-filter="Media">Media</button>
+              <button type="button" class="cat-btn" data-cat-filter="Data">Data</button>
+              <button type="button" class="cat-btn" data-cat-filter="Business">Business</button>
+            </div>
+
+            <div class="search-box">
+              <label for="course-search" class="sr-only">Search courses</label>
+              <input
+                type="search"
+                id="course-search"
+                class="search-input"
+                placeholder="Search skills, tools, or instructors..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="course-grid" id="course-grid"></div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <h3 class="empty-title">No matching courses found</h3>
+            <p class="empty-text">Try clearing your search keyword or switching back to all courses.</p>
+            <button type="button" class="btn btn-secondary" id="reset-filters-btn">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tracks-section" id="how-it-works" aria-labelledby="tracks-heading">
+        <div class="container">
+          <div class="tracks-header">
+            <h2 class="section-heading" id="tracks-heading">Two Ways to Learn</h2>
+            <p class="section-subcopy">
+              Choose open-access lessons to test new skills with zero commitment, or enroll in a paid track when you want structured projects and feedback.
+            </p>
+          </div>
+
+          <div class="tracks-grid">
+            <article class="track-panel">
+              <p class="track-kicker">01. Open Access</p>
+              <h3 class="track-title">Free Skill Courses</h3>
+              <p class="track-desc">
+                Built for exploring new disciplines or sharpening core fundamentals without a credit card.
+              </p>
+              <ul class="track-list">
+                <li>Complete video walkthroughs and written guides</li>
+                <li>Downloadable starter templates and practice datasets</li>
+                <li>Self-paced quizzes and community discussion threads</li>
+              </ul>
+              <button type="button" class="btn btn-secondary track-action-btn" data-jump-filter="free">
+                Show Free Courses
+              </button>
+            </article>
+
+            <article class="track-panel track-panel-paid">
+              <p class="track-kicker">02. Deep Mastery</p>
+              <h3 class="track-title">Paid Career Tracks</h3>
+              <p class="track-desc">
+                Single one-time tuition per course with real portfolio deliverables and instructor critique.
+              </p>
+              <ul class="track-list">
+                <li>Multi-stage capstone projects reviewed by practitioners</li>
+                <li>Line-by-line code, layout, or timeline feedback</li>
+                <li>Lifetime updates plus a verified completion certificate</li>
+              </ul>
+              <button type="button" class="btn btn-primary track-action-btn" data-jump-filter="paid">
+                Show Paid Tracks
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="#top" class="footer-wordmark" aria-label="SkillSkool home">
+              <span class="footer-logo-frame">
+                <img
+                  src="/assets/aistudio/S__1__6c6e8384.png"
+                  alt="SkillSkool"
+                  class="brand-logo-img"
+                />
+              </span>
+            </a>
+            <p class="footer-tagline">
+              Independent online school offering free foundational lessons and paid mastery tracks across technical and creative crafts.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Catalog</h4>
+            <ul class="footer-links">
+              <li><a href="#catalog" data-footer-filter="all">All Courses</a></li>
+              <li><a href="#catalog" data-footer-filter="free">Free Courses</a></li>
+              <li><a href="#catalog" data-footer-filter="paid">Paid Tracks</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Disciplines</h4>
+            <ul class="footer-links">
+              <li><a href="#catalog" data-footer-cat="Engineering">Software Engineering</a></li>
+              <li><a href="#catalog" data-footer-cat="Design">Product &amp; Visual Design</a></li>
+              <li><a href="#catalog" data-footer-cat="Media">Video &amp; Audio</a></li>
+              <li><a href="#catalog" data-footer-cat="Data">Data &amp; Analytics</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading">Support</h4>
+            <ul class="footer-links">
+              <li><a href="#how-it-works">How Tuition Works</a></li>
+              <li><a href="mailto:hello@skillskool.example">hello@skillskool.example</a></li>
+              <li><a href="#top">Back to Top</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">&copy; 2026 SkillSkool. Built for lifelong skill builders.</p>
+          <p class="footer-meta">Free &amp; Paid Tuition &middot; Self-Paced Online</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="course-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <p class="modal-meta" id="modal-meta"></p>
+          <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close course details">
+            &times;
+          </button>
+        </div>
+
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-desc" id="modal-desc"></p>
+
+        <div class="modal-syllabus-box">
+          <h3 class="syllabus-heading">Course Syllabus</h3>
+          <ol class="syllabus-list" id="modal-syllabus"></ol>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-price-wrap">
+            <span class="modal-price-label">Tuition</span>
+            <strong class="modal-price-value" id="modal-price"></strong>
+          </div>
+          <div class="modal-action-group">
+            <button type="button" class="btn btn-secondary" id="modal-secondary-btn" hidden></button>
+            <button type="button" class="btn btn-primary btn-lg" id="modal-enroll-btn"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+      <div class="modal-dialog modal-dialog-sm">
+        <div class="modal-header">
+          <p class="modal-meta" id="auth-modal-kicker">SkillSkool Account</p>
+          <button type="button" class="modal-close" id="auth-close-btn" aria-label="Close account window">
+            &times;
+          </button>
+        </div>
+
+        <div id="auth-signed-out-view">
+          <h2 class="modal-title" id="auth-modal-title">Sign in to SkillSkool</h2>
+          <p class="modal-desc auth-lead">
+            Log in or create your learner account with Google, Apple, or GitHub to enroll in free and paid courses and sync your progress.
+          </p>
+          <p class="auth-error" id="auth-error-msg" role="alert" hidden></p>
+          <div class="auth-actions">
+            <button type="button" class="btn btn-primary btn-lg btn-full" id="google-signin-btn" data-auth-provider="google">
+              <svg class="provider-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor" d="M21.35 11.1h-9.17v2.98h5.26c-.23 1.48-1.69 4.35-5.26 4.35-3.17 0-5.75-2.62-5.75-5.85s2.58-5.85 5.75-5.85c1.8 0 3.01.77 3.7 1.43l2.52-2.43C16.78 4.22 14.69 3.3 12.18 3.3 7.04 3.3 2.88 7.47 2.88 12.6s4.16 9.3 9.3 9.3c5.37 0 8.93-3.77 8.93-9.08 0-.61-.07-1.15-.16-1.72z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+
+            <button type="button" class="btn btn-dark btn-lg btn-full" id="apple-signin-btn" data-auth-provider="apple">
+              <svg class="provider-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor" d="M16.36 12.82c-.02-2.16 1.76-3.2 1.84-3.25-1-1.47-2.57-1.67-3.12-1.7-1.32-.13-2.6.78-3.27.78-.68 0-1.71-.76-2.82-.74-1.45.02-2.79.85-3.54 2.15-1.52 2.63-.39 6.53 1.08 8.66.72 1.04 1.58 2.21 2.71 2.17 1.09-.04 1.5-.7 2.81-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.62-2.11.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.31-.89-2.33-3.51zM14.22 6.55c.6-.73 1-1.74.89-2.75-.86.03-1.91.57-2.53 1.3-.55.64-1.04 1.67-.91 2.66.96.07 1.95-.49 2.55-1.21z"/>
+              </svg>
+              <span>Continue with Apple</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary btn-lg btn-full" id="github-signin-btn" data-auth-provider="github">
+              <svg class="provider-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.36 6.84 9.71.5.09.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/>
+              </svg>
+              <span>Continue with GitHub</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="auth-signed-in-view" hidden>
+          <div class="account-profile">
+            <img id="account-avatar" class="account-avatar" src="" alt="" referrerpolicy="no-referrer" hidden />
+            <div class="account-avatar-fallback" id="account-avatar-fallback" aria-hidden="true"></div>
+            <div>
+              <h2 class="modal-title account-name" id="account-name"></h2>
+              <p class="account-email" id="account-email"></p>
+            </div>
+          </div>
+
+          <div class="modal-syllabus-box">
+            <div class="account-courses-header">
+              <h3 class="syllabus-heading">Your Enrolled Courses</h3>
+              <span class="catalog-count" id="account-enrolled-count">0 courses</span>
+            </div>
+            <ul class="account-course-list" id="account-course-list"></ul>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" id="auth-browse-btn">Browse Catalog</button>
+            <button type="button" class="btn btn-secondary" id="signout-btn">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="/src/script.js"></script>
   </body>
 </html>
-
